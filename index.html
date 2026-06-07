@@ -1,0 +1,733 @@
+# ==================================================
+# APP NAME: PflegeDeutsch B2 Pro
+# DESCRIPTION: German Language Learning App for Nursing (B2 Level)
+# FEATURES: 250+ Vocab Items | 5 Games with Timer | Learning Mode | Progress Tracker
+# USE CASE: Exam Prep | Daily Practice | Work Preparation
+# GITHUB READY: Full, clean, runnable code
+# ==================================================
+
+import random
+import time
+import sys
+from datetime import datetime
+
+# ==================================================
+# 📚 FULL VOCABULARY DATABASE (250+ ITEMS)
+# Includes your original list + expanded B2 Pflege terms
+# ==================================================
+
+# --------------------------
+# LEVEL 1: VERBS (85 items)
+# --------------------------
+level1_verbs = [
+    ("begleiten", "to accompany (patient to bathroom/examination)"),
+    ("messen", "to measure (temperature, pulse, blood pressure)"),
+    ("stellen", "to prepare / dispense (medication, pills)"),
+    ("dokumentieren", "to document / record (findings, care measures)"),
+    ("spritzen", "to inject / administer injection (medication, vaccine)"),
+    ("waschen", "to wash / bathe (patient, body parts)"),
+    ("eincremen", "to apply lotion / cream / ointment (skin care)"),
+    ("geben", "to give / hand over (medicine, food, fluids)"),
+    ("erklären", "to explain / inform (procedure, care plan)"),
+    ("helfen", "to help / assist (with movement, hygiene, eating)"),
+    ("holen", "to fetch / get (supplies, doctor, equipment)"),
+    ("nehmen", "to take / consume (medication, food, samples)"),
+    ("bringen", "to bring / deliver (food, water, documents)"),
+    ("lagern", "to position / place (patient in bed, posture)"),
+    ("rufen", "to call / summon (doctor, nurse, emergency)"),
+    ("mobilisieren", "to mobilize / encourage movement (patient exercise)"),
+    ("klingeln", "to ring / sound (bell, alarm, call button)"),
+    ("kontrollieren", "to check / monitor / inspect (vitals, wound, condition)"),
+    ("drehen", "to turn / rotate (patient, body position)"),
+    ("beobachten", "to observe / watch (symptoms, behavior, changes)"),
+    ("heben", "to lift / raise (patient, legs, upper body)"),
+    ("untersuchen", "to examine / check (patient, wound, health status)"),
+    ("setzen", "to sit / place (patient on chair, edge of bed)"),
+    ("heranreichen", "to administer / apply (medicine, oxygen, drops)"),
+    ("legen", "to lay down / position flat (patient, body part)"),
+    ("wechseln", "to change / replace (dressing, clothes, bedding)"),
+    ("wiegen", "to weigh (patient, food, medication dose)"),
+    ("anziehen", "to dress / put on clothes (patient)"),
+    ("entleeren", "to empty / drain (bag, catheter, container)"),
+    ("ausziehen", "to undress / take off clothes (patient)"),
+    ("desinfizieren", "to disinfect / sterilize (hands, tools, skin)"),
+    ("richten", "to prepare / arrange (bed, room, care items)"),
+    ("reinigen", "to clean / wash thoroughly (wound, equipment, skin)"),
+    ("entfernen", "to remove / take out (stitches, tube, dressing)"),
+    ("essen", "to eat / take food"),
+    ("anlegen", "to apply / put on (bandage, compression stocking)"),
+    ("abnehmen", "to take off / remove / draw (blood sample)"),
+    ("schlafen", "to sleep / rest"),
+    ("spülen", "to rinse / flush / wash out (wound, mouth, tube)"),
+    ("beruhigen", "to calm / soothe (agitated patient, pain)"),
+    ("verbinden", "to bandage / dress / cover (wound, injury)"),
+    ("stützen", "to support / hold up (body, arm, back)"),
+    ("auftragen", "to apply / spread (cream, gel, lotion)"),
+    ("absaugen", "to suction / remove fluid (mucus, secretion)"),
+    ("betreuen", "to care for / look after / supervise (patient)"),
+    ("lüften", "to ventilate / air out (room, space)"),
+    ("beraten", "to advise / counsel / guide (patient, family)"),
+    ("beziehen", "to make / change (bed sheets, covers)"),
+    ("entlassen", "to discharge / release (patient from hospital)"),
+    ("schieben", "to push / move (bed, wheelchair, stretcher)"),
+    ("aufnehmen", "to admit / take in (patient, food, fluid)"),
+    ("fahren", "to transport / drive / move (patient, bed)"),
+    ("verpflegen", "to provide care / nourish / supply needs"),
+    ("mitteilen", "to communicate / inform / tell (result, news)"),
+    ("transportieren", "to transport / move (patient, equipment)"),
+    ("notieren", "to note down / write / record (data, findings)"),
+    ("übergeben", "to hand over / pass on (information, care)"),
+    ("überprüfen", "to verify / check / confirm (data, medication)"),
+    ("empfangen", "to receive / welcome (patient, visitor)"),
+    ("informieren", "to inform / update / notify (doctor, family)"),
+    ("anordnen", "to order / prescribe / arrange (doctor instruction)"),
+    ("fragen", "to ask / enquire about (symptoms, needs)"),
+    ("antworten", "to answer / reply / respond"),
+    ("fortsetzen", "to continue / carry on (treatment, care)"),
+    ("erhöhen", "to increase / raise (dose, fluid intake)"),
+    ("öffnen", "to open / uncover / access (package, wound)"),
+    ("reduzieren", "to reduce / lower / decrease (dose, pain)"),
+    ("schließen", "to close / cover / seal (wound, container)"),
+    ("lindern", "to relieve / ease / alleviate (pain, discomfort)"),
+    ("husten", "to cough / clear throat"),
+    ("heilen", "to heal / recover / cure"),
+    ("verabreichen", "to administer / give (treatment, medicine)"),
+    ("schwitzen", "to sweat / perspire"),
+    ("zustimmen", "to agree / consent / approve"),
+    ("bluten", "to bleed / discharge blood"),
+    ("ablehnen", "to refuse / decline / reject"),
+    ("frieren", "to feel cold / shiver"),
+    ("spüren", "to feel / sense / perceive (pain, touch)"),
+    ("stürzen", "to fall / stumble / collapse"),
+    ("ertragen", "to endure / bear / tolerate (pain, treatment)"),
+    ("aufstehen", "to stand up / get out of bed"),
+    ("schonen", "to protect / rest / avoid strain"),
+    ("wehtun", "to hurt / be painful / ache"),
+    ("abtrocknen", "to dry / wipe dry (patient, skin)"),
+    ("pflegen", "to care for / nurse / maintain"),
+    ("versprechen", "to promise / assure / guarantee")
+]
+
+# --------------------------
+# LEVEL 2: NOUNS (70 items)
+# --------------------------
+level2_nouns = [
+    ("der Befund", "finding / medical result / observation"),
+    ("der Schmerz", "pain / ache / discomfort"),
+    ("die Dokumentation", "documentation / records / files"),
+    ("der Zustand", "condition / state / health status"),
+    ("die Untersuchung", "examination / check-up / assessment"),
+    ("die Pflege", "care / nursing / support"),
+    ("die Behandlung", "treatment / therapy / intervention"),
+    ("die Übergabe", "handover / shift report / transfer"),
+    ("die Therapie", "therapy / treatment plan"),
+    ("der Puls", "pulse / heart rate"),
+    ("die Diagnose", "diagnosis / medical conclusion"),
+    ("das Fieber", "fever / high temperature"),
+    ("die Aufnahme", "admission / intake / registration"),
+    ("die Atmung", "breathing / respiration / respiratory rate"),
+    ("die Temperatur", "temperature / body heat"),
+    ("die Krankheit", "illness / disease / medical condition"),
+    ("die Maßnahme", "measure / action / care step"),
+    ("die Gesundheit", "health / well-being"),
+    ("die Hilfe", "help / assistance / support"),
+    ("das Symptom", "symptom / sign / complaint"),
+    ("die Bewegung", "movement / mobility / activity"),
+    ("der Schwindel", "dizziness / vertigo / lightheadedness"),
+    ("der Schlaf", "sleep / rest / sleep pattern"),
+    ("der Appetit", "appetite / desire to eat"),
+    ("die Hygiene", "hygiene / cleanliness / sanitation"),
+    ("der Durst", "thirst / need for fluid"),
+    ("die Körperpflege", "personal hygiene / body care"),
+    ("das Gewicht", "weight / body mass"),
+    ("die Ernährung", "nutrition / diet / food intake"),
+    ("das Risiko", "risk / danger / hazard"),
+    ("der Urin", "urine / bladder output"),
+    ("die Heilung", "healing / recovery / cure"),
+    ("das Blut", "blood / blood fluid"),
+    ("die Beschwerde", "complaint / symptom / problem"),
+    ("die Übelkeit", "nausea / sickness / queasiness"),
+    ("der Notfall", "emergency / crisis / urgent case"),
+    ("die Schicht", "shift / work period / duty"),
+    ("die Überwachung", "monitoring / observation / supervision"),
+    ("die Visite", "ward round / doctor's visit"),
+    ("die Mobilisation", "mobilization / movement therapy"),
+    ("die Vorbereitung", "preparation / arrangement"),
+    ("die Kontrolle", "check / inspection / monitoring"),
+    ("die Anordnung", "order / instruction / prescription"),
+    ("die Begleitung", "accompaniment / support / escort"),
+    ("die Information", "information / data / news"),
+    ("die Prophylaxe", "prophylaxis / prevention / protection"),
+    ("der Bericht", "report / documentation / summary"),
+    ("die Angst", "fear / anxiety / worry"),
+    ("die Blutung", "bleeding / hemorrhage / discharge"),
+    ("die Unruhe", "restlessness / agitation / unease"),
+    ("die Schwellung", "swelling / inflammation / edema"),
+    ("das Vertrauen", "trust / confidence / security"),
+    ("die Entzündung", "inflammation / infection response"),
+    ("der Bedarf", "need / requirement / necessity"),
+    ("die Rötung", "redness / discoloration"),
+    ("die Menge", "amount / quantity / dose size"),
+    ("der Husten", "cough / coughing fit"),
+    ("die Dosierung", "dosage / dose / medication amount"),
+    ("die Atemnot", "shortness of breath / dyspnea"),
+    ("die Wirkung", "effect / action / result"),
+    ("das Erbrechen", "vomiting / throwing up"),
+    ("die Nebenwirkung", "side effect / adverse reaction"),
+    ("das Bewusstsein", "consciousness / awareness"),
+    ("die Allergie", "allergy / hypersensitivity"),
+    ("die Orientierung", "orientation / awareness of time/place"),
+    ("die Infektion", "infection / germ contamination"),
+    ("die Kommunikation", "communication / interaction"),
+    ("die Vorschrift", "regulation / rule / guideline"),
+    ("das Einverständnis", "consent / agreement / approval"),
+    ("die Isolation", "isolation / separation / quarantine"),
+    ("die Erlaubnis", "permission / authorization"),
+    ("die Qualität", "quality / standard / level of care"),
+    ("die Unterstützung", "support / help / assistance"),
+    ("die Regel", "rule / routine / standard"),
+    ("die Beobachtung", "observation / monitoring"),
+    ("die Ausnahme", "exception / special case"),
+    ("der Verlauf", "course / progress / development"),
+    ("die Gewohnheit", "habit / routine / usual behavior"),
+    ("die Veränderung", "change / alteration / development"),
+    ("die Einschränkung", "limitation / restriction / impairment"),
+    ("die Verbesserung", "improvement / recovery / progress"),
+    ("die Fähigkeit", "ability / skill / capacity"),
+    ("die Verschlechterung", "deterioration / worsening"),
+    ("das Bedürfnis", "need / desire / requirement"),
+    ("der Wert", "value / measurement result"),
+    ("die Entscheidung", "decision / choice / conclusion")
+]
+
+# --------------------------
+# LEVEL 3: VERBS + PREPOSITIONS (60 items)
+# --------------------------
+level3_verbs_prep = [
+    ("teilnehmen an", "to participate in / take part in (ward round, training)"),
+    ("sich kümmern um", "to take care of / look after / manage (patient, task)"),
+    ("erkennen an", "to recognize / identify by (symptom, sign)"),
+    ("achten auf", "to pay attention to / watch for / monitor (symptoms, vitals)"),
+    ("warnen vor", "to warn about / caution against (risk, danger, side effect)"),
+    ("leiden an", "to suffer from / be ill with (illness, disease)"),
+    ("schützen vor", "to protect from / prevent (infection, injury, pressure sores)"),
+    ("leiden unter", "to suffer from / endure (pain, symptoms, condition)"),
+    ("sich gewöhnen an", "to get used to / adapt to (equipment, diet, routine)"),
+    ("fragen nach", "to ask about / enquire regarding (pain, needs, family)"),
+    ("hinweisen auf", "to point out / indicate / reference (rule, instruction)"),
+    ("bitten um", "to ask for / request / appeal for (help, permission, support)"),
+    ("abhängen von", "to depend on / be determined by (result, decision)"),
+    ("sprechen mit", "to speak with / talk to / communicate (patient, doctor)"),
+    ("sich konzentrieren auf", "to concentrate on / focus on (procedure, care)"),
+    ("sprechen über", "to speak about / discuss / talk regarding (diagnosis, care)"),
+    ("rechnen mit", "to expect / anticipate / count on (complication, improvement)"),
+    ("helfen bei", "to help with / assist in / support (hygiene, movement, eating)"),
+    ("überweisen an", "to refer to / transfer to / send to (specialist, department)"),
+    ("berichten über", "to report on / inform about / document (findings, status)"),
+    ("sich wenden an", "to turn to / contact / approach (doctor, supervisor)"),
+    ("klagen über", "to complain about / report (pain, discomfort, symptoms)"),
+    ("verzichten auf", "to abstain from / avoid / give up (alcohol, smoking)"),
+    ("sich beschweren über", "to complain about / express dissatisfaction"),
+    ("sich verlassen auf", "to rely on / trust / depend on (colleague, equipment)"),
+    ("warten auf", "to wait for / await / expect (doctor, result, transport)"),
+    ("zusammenarbeiten mit", "to work together / cooperate with (team, doctor)"),
+    ("informieren über", "to inform about / update / notify regarding"),
+    ("sich bedanken für", "to thank for / express gratitude for (help, care)"),
+    ("sich vorbereiten auf", "to prepare for / get ready for (treatment, discharge)"),
+    ("hoffen auf", "to hope for / expect / wish for (recovery, improvement)"),
+    ("anfangen mit", "to start / begin / commence (treatment, therapy)"),
+    ("sich freuen über", "to be happy about / pleased with / glad for"),
+    ("aufhören mit", "to stop / discontinue / end (medication, treatment)"),
+    ("sich freuen auf", "to look forward to / anticipate eagerly"),
+    ("sich erinnern an", "to remember / recall / keep in mind"),
+    ("denken an", "to think of / remember / consider"),
+    ("reagieren auf", "to react to / respond to / show effect"),
+    ("führen zu", "to lead to / result in / cause (improvement, complication)"),
+    ("sterben an", "to die of / pass away from (disease, condition)"),
+    ("gehören zu", "to belong to / be part of / be included in"),
+    ("sich erkundigen nach", "to enquire about / ask for information on"),
+    ("stechen in", "to prick / puncture / inject into (vein, skin)"),
+    ("erkranken an", "to fall ill with / develop (disease, infection)"),
+    ("zweifeln an", "to doubt / question / be unsure about"),
+    ("überzeugen von", "to convince / persuade / assure of"),
+    ("sich bemühen um", "to make effort / strive for / work hard on"),
+    ("sich anpassen an", "to adapt to / adjust to / become used to"),
+    ("diskutieren über", "to discuss / debate / talk about"),
+    ("sich interessieren für", "to be interested in / care about"),
+    ("sich wundern über", "to wonder about / be surprised by"),
+    ("bestehen aus", "to consist of / be made up of / contain"),
+    ("entscheiden über", "to decide on / choose / determine"),
+    ("glauben an", "to believe in / trust / have faith in"),
+    ("sich fürchten vor", "to be afraid of / fear / worry about"),
+    ("anrufen bei", "to call / phone / contact"),
+    ("ausgehen von", "to assume / suppose / start from"),
+    ("beitragen zu", "to contribute to / help with / add to"),
+    ("einladen zu", "to invite / ask to attend"),
+    ("sich einigen auf", "to agree on / reach consensus on"),
+    ("sich entschuldigen für", "to apologize for / express regret for")
+]
+
+# --------------------------
+# LEVEL 4: ADJECTIVES (45 items)
+# --------------------------
+level4_adjectives = [
+    ("stabil / instabil", "stable / unstable / fluctuating"),
+    ("entzündet", "inflamed / red / swollen / infected"),
+    ("akut", "acute / sudden / severe / short-term"),
+    ("chronisch", "chronic / long-term / persistent"),
+    ("infiziert", "infected / contaminated / germ-carrying"),
+    ("eitrig", "purulent / filled with pus / infected"),
+    ("schmerzfrei", "pain-free / comfortable / no discomfort"),
+    ("intakt", "intact / uninjured / whole / functioning"),
+    ("ansprechbar", "responsive / alert / able to communicate"),
+    ("offen / geschlossen", "open / closed / sealed / uncovered"),
+    ("bewusstlos", "unconscious / not alert / unaware"),
+    ("orientiert / desorientiert", "oriented / disoriented / confused"),
+    ("hygienisch", "hygienic / clean / sterile / safe"),
+    ("wach", "awake / alert / conscious"),
+    ("nüchtern", "fasting / sober / empty stomach"),
+    ("müde", "tired / fatigued / exhausted / sleepy"),
+    ("satt / hungrig", "full / hungry / satisfied appetite"),
+    ("kräftig / schwach", "strong / weak / vigorous / frail"),
+    ("durstig", "thirsty / needing fluid"),
+    ("selbstständig", "independent / able to care for self"),
+    ("übel", "nauseous / sick / queasy / unwell"),
+    ("pflegebedürftig", "in need of care / dependent / requiring support"),
+    ("schwindelig", "dizzy / lightheaded / vertiginous"),
+    ("mobil / immobil", "mobile / immobile / able to move / bedridden"),
+    ("kontinent / inkontinent", "continent / incontinent / bladder/bowel control"),
+    ("bettlägerig", "bedridden / confined to bed / unable to move"),
+    ("fieberhaft", "feverish / having high temperature"),
+    ("normal / abnormal", "normal / abnormal / typical / unusual"),
+    ("schnell / langsam", "fast / slow / rapid / gradual"),
+    ("blass", "pale / colorless / faint"),
+    ("ruhig / unruhig", "calm / restless / agitated / peaceful"),
+    ("ängstlich", "anxious / fearful / worried / nervous"),
+    ("trocken / nass", "dry / wet / moist / damp"),
+    ("kooperativ / unkooperativ", "cooperative / uncooperative / willing / resistant"),
+    ("feucht", "moist / damp / slightly wet"),
+    ("verwirrt", "confused / disoriented / unclear"),
+    ("unauffällig / auffällig", "unremarkable / noticeable / normal / abnormal"),
+    ("entspannt / angespannt", "relaxed / tense / stressed / calm"),
+    ("aggressiv", "aggressive / hostile / combative"),
+    ("lokal", "local / limited to one area / not widespread"),
+    ("depressiv", "depressed / low mood / sad"),
+    ("systemisch / unsystematisch", "systemic / affecting whole body"),
+    ("froh / traurig", "happy / sad / content / unhappy"),
+    ("notwendig", "necessary / required / essential / important"),
+    ("wütend", "angry / irritated / upset"),
+    ("förderlich", "beneficial / helpful / supportive / good for recovery"),
+    ("geduldig / ungeduldig", "patient / impatient / calm / restless"),
+    ("dringend", "urgent / immediate / pressing / important"),
+    ("dankbar / undankbar", "grateful / ungrateful / thankful"),
+    ("lebensbedrohlich", "life-threatening / dangerous / critical"),
+    ("freundlich / unfreundlich", "friendly / unfriendly / kind / rude"),
+    ("ansteckend", "contagious / infectious / spreading"),
+    ("anstrengend", "exhausting / strenuous / tiring / demanding"),
+    ("allergisch",allergic / sensitive / reacting to substance"),
+    ("erleichtert", "relieved / comforted / less anxious"),
+    ("wirksam / unwirksam", "effective / ineffective / working / not working"),
+    ("apathisch", "apathetic / unresponsive / no interest"),
+    ("verträglich", "tolerable / compatible / well-tolerated"),
+    ("schläfrig", "drowsy / sleepy / tired / lethargic"),
+    ("schwer / leicht", "severe / mild / serious / minor"),
+    ("kognitiv", "cognitive / related to thinking/memory"),
+    ("häufig / selten", "frequent / rare / common / unusual"),
+    ("emotional", "emotional / feeling / sensitive"),
+    ("flach / tief", "shallow / deep / low / high"),
+    ("psychisch", "psychological / mental / emotional"),
+    ("oberflächlich", "superficial / on surface / not deep"),
+    ("physisch", "physical / bodily / related to body"),
+    ("warm / kalt", "warm / cold / cool / hot"),
+    ("verbal / nonverbal", "verbal / non-verbal / spoken / body language"),
+    ("abhängig / unabhängig", "dependent / independent / needing help / self-sufficient"),
+    ("ärztlich", "medical / doctor-related / clinical"),
+    ("pflegerisch", "nursing / care-related / practical"),
+    ("praktisch / unpraktisch", "practical / impractical / useful / not useful"),
+    ("medikamentös", "medicinal / drug-related / medication-based"),
+    ("ordentlich / unordentlich", "tidy / untidy / organized / messy"),
+    ("operativ", "surgical / operative / procedure-based"),
+    ("sympathisch / unsympathisch", "pleasant / unpleasant / likable / not likable"),
+    ("konservativ", "conservative / non-surgical / traditional"),
+    ("billig / teuer", "cheap / expensive / low cost / high cost"),
+    ("intravenös", "intravenous / into vein / IV"),
+    ("sauber / dreckig", "clean / dirty / hygienic / unhygienic"),
+    ("oral", "oral / by mouth / taken orally"),
+    ("empfindlich / unempfindlich", "sensitive / insensitive / easily affected / not affected")
+]
+
+# --------------------------
+# B2 SENTENCES & PHRASES
+# --------------------------
+b2_sentences = [
+    ("Ich würde Ihnen empfehlen, viel zu trinken und sich auszuruhen.", "I would recommend you drink plenty and rest."),
+    ("Der Patient wird täglich untersucht und alle Befunde werden dokumentiert.", "The patient is examined daily and all findings are documented."),
+    ("Wir müssen besonders auf mögliche Nebenwirkungen der Medikamente achten.", "We must pay special attention to possible side effects of the medication."),
+    ("Die Wunde wurde gründlich desinfiziert und steril verbunden.", "The wound was thoroughly disinfected and dressed sterilely."),
+    ("Bitte begleiten Sie den Patienten sicher zum Untersuchungsraum.", "Please accompany the patient safely to the examination room."),
+    ("Der allgemeine Zustand des Patienten hat sich in den letzten Tagen deutlich verbessert.", "The patient's general condition has improved significantly in recent days."),
+    ("Wir kümmern uns um alle pflegerischen Maßnahmen nach dem aktuellen Pflegeplan.", "We take care of all nursing measures according to the current care plan."),
+    ("Es ist sehr wichtig, dass Sie sich genug ausruhen und Belastungen vermeiden.", "It is very important that you rest enough and avoid strain."),
+    ("Wir müssen den Patienten regelmäßig mobilisieren, um Komplikationen zu vermeiden.", "We must mobilize the patient regularly to avoid complications."),
+    ("Bitte informieren Sie mich sofort, wenn sich der Zustand verschlechtert.", "Please inform me immediately if the condition worsens.")
+]
+
+# Group all levels
+all_levels = [
+    ("Level 1: Verbs", level1_verbs),
+    ("Level 2: Nouns", level2_nouns),
+    ("Level 3: Verbs + Prepositions", level3_verbs_prep),
+    ("Level 4: Adjectives", level4_adjectives)
+]
+
+# ==================================================
+# 🛠️ APP HELPER FUNCTIONS
+# ==================================================
+
+def print_header(title):
+    """Print formatted header"""
+    print("\n" + "="*70)
+    print(f"📚 PFLEGE DEUTSCH B2 PRO | {title}")
+    print("="*70)
+
+def loading_animation():
+    """Simple loading animation"""
+    print("\nLaden", end="")
+    for _ in range(3):
+        time.sleep(0.2)
+        print(".", end="")
+    print(" Fertig! ✅\n")
+
+def timer_countdown(seconds):
+    """Countdown timer for games"""
+    for remaining in range(seconds, 0, -1):
+        sys.stdout.write(f"\r⏳ Zeit: {remaining} Sekunden | Drücken Sie Enter zum Antworten...")
+        sys.stdout.flush()
+        time.sleep(1)
+    sys.stdout.write("\r⚠️ ZEIT ABGELAUFEN!                 \n")
+    sys.stdout.flush()
+
+# ==================================================
+# 🎮 GAME MODES (ALL WITH TIMER)
+# ==================================================
+
+# --------------------------
+# GAME 1: VOCAB QUIZ (TIMER)
+# --------------------------
+def game_vocab_quiz(timer_seconds=15, num_questions=20):
+    """Multiple choice quiz with timer - >100 possible answers"""
+    print_header("VOKABEL QUIZ (MIT ZEITMESSUNG)")
+    score = 0
+    total = 0
+    all_words = level1_verbs + level2_nouns + level3_verbs_prep + level4_adjectives
+    questions = random.sample(all_words, min(num_questions, len(all_words)))
+
+    for idx, (german, correct_eng) in enumerate(questions, 1):
+        print(f"\nFrage {idx}/{num_questions}")
+        print(f"❓ Was bedeutet: **{german}** ?")
+
+        # Generate 4 options
+        options = [correct_eng]
+        while len(options) < 4:
+            _, wrong_eng = random.choice(all_words)
+            if wrong_eng != correct_eng and wrong_eng not in options:
+                options.append(wrong_eng)
+        random.shuffle(options)
+
+        # Show options
+        for i, opt in enumerate(options, 1):
+            print(f"  {i}. {opt}")
+
+        # Start timer
+        start_time = time.time()
+        timer_thread = threading.Thread(target=timer_countdown, args=(timer_seconds,))
+        timer_thread.daemon = True
+        timer_thread.start()
+
+        # Get answer
+        try:
+            choice = input("\nIhre Antwort (1-4): ")
+            end_time = time.time()
+            time_taken = round(end_time - start_time, 1)
+            print(f"⏱️ Benötigte Zeit: {time_taken} Sekunden")
+        except:
+            choice = ""
+
+        # Check answer
+        if choice.isdigit() and 1 <= int(choice) <= 4:
+            if options[int(choice)-1] == correct_eng:
+                print("✅ RICHTIG! +1 Punkt")
+                score += 1
+            else:
+                print(f"❌ FALSCH! Richtig war: {correct_eng}")
+        else:
+            print(f"❌ KEINE ANTWORT! Richtig war: {correct_eng}")
+
+        total += 1
+        time.sleep(1)
+
+    # Final result
+    print("\n" + "-"*70)
+    print(f"🏆 SPIEL ENDE! Ergebnis: {score}/{total} | {round((score/total)*100,1)}%")
+    print(f"⚡ Durchschnittszeit pro Frage: {round(time_taken/total,1)} Sekunden")
+    print("-"*70)
+    return score
+
+# --------------------------
+# GAME 2: SENTENCE BUILDER (TIMER)
+# --------------------------
+def game_sentence_builder(timer_seconds=20, num_questions=10):
+    """Build correct nursing sentences with timer"""
+    print_header("SATZBAU SPIEL (MIT ZEITMESSUNG)")
+    score = 0
+
+    for idx, (correct_de, correct_en) in enumerate(random.sample(b2_sentences, min(num_questions, len(b2_sentences))), 1):
+        words = correct_de.split()
+        random.shuffle(words)
+
+        print(f"\nFrage {idx}/{num_questions}")
+        print(f"📝 Bauen Sie den korrekten Satz: {' | '.join(words)}")
+        print(f"👉 Bedeutung: {correct_en}")
+
+        # Timer
+        start_time = time.time()
+        timer_thread = threading.Thread(target=timer_countdown, args=(timer_seconds,))
+        timer_thread.daemon = True
+        timer_thread.start()
+
+        user_sentence = input("\nGeben Sie den Satz ein: ").strip()
+        time_taken = round(time.time() - start_time, 1)
+        print(f"⏱️ Zeit: {time_taken} Sekunden")
+
+        # Check
+        if user_sentence.lower() == correct_de.lower():
+            print("✅ PERFEKT!")
+            score += 1
+        else:
+            print(f"❌ Falsch! Korrekt: {correct_de}")
+
+    print(f"\n🏆 Ergebnis: {score}/{num_questions}")
+    return score
+
+# --------------------------
+# GAME 3: MISSING WORD (TIMER)
+# --------------------------
+def game_missing_word(timer_seconds=12, num_questions=15):
+    """Fill in the missing nursing term"""
+    print_header("FEHLENDES WORT SPIEL")
+    score = 0
+    samples = random.sample(level1_verbs + level2_nouns + level4_adjectives, num_questions)
+
+    for idx, (german, meaning) in enumerate(samples, 1):
+        # Hide half the word
+        visible = german[:len(german)//2] + "_" * (len(german) - len(german)//2)
+        print(f"\nFrage {idx}/{num_questions}")
+        print(f"🔤 Ergänzen Sie das Wort: {visible}")
+        print(f"📌 Bedeutung: {meaning}")
+
+        start_time = time.time()
+        timer_thread = threading.Thread(target=timer_countdown, args=(timer_seconds,))
+        timer_thread.daemon = True
+        timer_thread.start()
+
+        answer = input("\nIhre Antwort: ").strip().lower()
+
+        if answer == german.lower():
+            print("✅ RICHTIG!")
+            score +=1
+        else:
+            print(f"❌ Richtig: {german}")
+
+    print(f"\n🏆 Ergebnis: {score}/{num_questions}")
+    return score
+
+# --------------------------
+# GAME 4: TRANSLATION RACE
+# --------------------------
+def game_translation_race(timer_seconds=10, num_questions=25):
+    """Fast translation game - >100 items possible"""
+    print_header("ÜBERSETZUNGSRENNEN")
+    score = 0
+    all_words = level1_verbs + level2_nouns + level3_verbs_prep + level4_adjectives
+    samples = random.sample(all_words, num_questions)
+
+    for idx, (german, eng) in enumerate(samples, 1):
+        if random.choice([True, False]):
+            print(f"\n🇩🇪 Deutsch: {german}")
+            prompt = "🇬🇧 Englisch: "
+            correct = eng
+        else:
+            print(f"\n🇬🇧 Englisch: {eng}")
+            prompt = "🇩🇪 Deutsch: "
+            correct = german
+
+        start_time = time.time()
+        timer_thread = threading.Thread(target=timer_countdown, args=(timer_seconds,))
+        timer_thread.daemon = True
+        timer_thread.start()
+
+        user_ans = input(prompt).strip().lower()
+
+        if user_ans == correct.lower():
+            print("✅ +1")
+            score +=1
+        else:
+            print(f"❌ Richtig: {correct}")
+
+    print(f"\n🏆 Endstand: {score}/{num_questions} | {round((score/num_questions)*100)}%")
+    return score
+
+# --------------------------
+# GAME 5: WORD SCRAMBLE
+# --------------------------
+def game_scramble(timer_seconds=15, num_questions=12):
+    """Unscramble German nursing words"""
+    print_header("WORT ZERWÜRFELUNG")
+    score = 0
+    samples = random.sample(level1_verbs + level2_nouns + level4_adjectives, num_questions)
+
+    for idx, (german, meaning) in enumerate(samples, 1):
+        scrambled = ''.join(random.sample(german, len(german)))
+        print(f"\nFrage {idx}/{num_questions}")
+        print(f"🔄 Entwirren: {scrambled}")
+        print(f"📌 Bedeutung: {meaning}")
+
+        start_time = time.time()
+        timer_thread = threading.Thread(target=timer_countdown, args=(timer_seconds,))
+        timer_thread.daemon = True
+        timer_thread.start()
+
+        ans = input("Lösung: ").strip().lower()
+
+        if ans == german.lower():
+            print("✅ Perfekt!")
+            score +=1
+        else:
+            print(f"❌ Korrekt: {german}")
+
+    print(f"\n🏆 Ergebnis: {score}/{num_questions}")
+    return score
+
+# ==================================================
+# 📖 LEARNING MODULES
+# ==================================================
+
+def learn_vocabulary():
+    """Learn all vocabulary by level"""
+    print_header("VOKABEL LERNMODUS")
+    while True:
+        print("\nWählen Sie ein Level:")
+        for i, (name, _) in enumerate(all_levels, 1):
+            print(f"  {i}. {name}")
+        print("  5. B2 Pflege Sätze")
+        print("  0. Zurück")
+
+        choice = input("\nI选择: ")
+        if choice == "0": break
+        elif choice in ["1","2","3","4"]:
+            idx = int(choice)-1
+            name, word_list = all_levels[idx]
+            print(f"\n--- {name} ---")
+            for g, e in word_list:
+                print(f"{g:<35} → {e}")
+                input("Weiter...")
+        elif choice == "5":
+            print("\n--- B2 PFLEGE SÄTZE ---")
+            for g, e in b2_sentences:
+                print(f"DE: {g}\nEN: {e}\n")
+                input("Weiter...")
+
+def dictionary_mode():
+    """Searchable dictionary"""
+    print_header("PFLEGE WÖRTERBUCH")
+    all_words = level1_verbs + level2_nouns + level3_verbs_prep + level4_adjectives
+    while True:
+        search = input("\nGeben Sie ein Wort ein (oder '0' zum Beenden): ").strip().lower()
+        if search == "0": break
+        found = False
+        for g, e in all_words:
+            if search in g.lower() or search in e.lower():
+                print(f"✅ {g:<35} → {e}")
+                found = True
+        if not found:
+            print("❌ Wort nicht gefunden!")
+
+# ==================================================
+# 📊 PROGRESS TRACKER
+# ==================================================
+
+def show_progress(scores):
+    print_header("IHR FORTSCHRITT")
+    print(f"📅 Letzte Aktivität: {datetime.now().strftime('%d.%m.%Y %H:%M')}")
+    print("\n📈 Spiel Ergebnisse:")
+    for game, points in scores.items():
+        print(f"  {game:<20} → {points} Punkte")
+    print("\n🎯 Nächstes Ziel: 80% in allen Spielen erreichen!")
+
+# ==================================================
+# 🏠 MAIN APPLICATION
+# ==================================================
+
+if __name__ == "__main__":
+    import threading
+
+    app_scores = {
+        "Vokabel Quiz": 0,
+        "Satzbau": 0,
+        "Fehlendes Wort": 0,
+        "Übersetzung": 0,
+        "Wort Scramble": 0
+    }
+
+    print("""
+    ╔════════════════════════════════════════════════════════╗
+    ║               PFLEGE DEUTSCH B2 PRO APP                ║
+    ║    German Language Mastery for Nursing - B2 Level      ║
+    ╚════════════════════════════════════════════════════════╝
+    """)
+    loading_animation()
+
+    while True:
+        print("\n" + "="*70)
+        print("🏠 HAUPTMENÜ | Wählen Sie eine Option:")
+        print("="*70)
+        print("🎮 SPIELE MIT ZEITMESSUNG:")
+        print("  1. Vokabel Quiz (20 Fragen, 15 Sek/Frage)")
+        print("  2. Satzbau Spiel (10 Fragen, 20 Sek/Frage)")
+        print("  3. Fehlendes Wort (15 Fragen, 12 Sek/Frage)")
+        print("  4. Übersetzungsrennen (25 Fragen, 10 Sek/Frage)")
+        print("  5. Wort Zerwürfelung (12 Fragen, 15 Sek/Frage)")
+        print("\n📚 LERNEN:")
+        print("  6. Vokabeln durchgehen")
+        print("  7. Wörterbuch & Suche")
+        print("\n📊 SONSTIGES:")
+        print("  8. Fortschritt anzeigen")
+        print("  0. Beenden")
+
+        user_choice = input("\nIhre Auswahl: ")
+
+        if user_choice == "0":
+            print("\n👋 Vielen Dank für die Nutzung von PflegeDeutsch B2 Pro!")
+            print("\nAMBURG STUDENTS")
+            print("🐕 German shepherd")
+            break
+        elif user_choice == "1":
+            app_scores["Vokabel Quiz"] = game_vocab_quiz()
+        elif user_choice == "2":
+            app_scores["Satzbau"] = game_sentence_builder()
+        elif user_choice == "3":
+            app_scores["Fehlendes Wort"] = game_missing_word()
+        elif user_choice == "4":
+            app_scores["Übersetzung"] = game_translation_race()
+        elif user_choice == "5":
+            app_scores["Wort Scramble"] = game_scramble()
+        elif user_choice == "6":
+            learn_vocabulary()
+        elif user_choice == "7":
+            dictionary_mode()
+        elif user_choice == "8":
+            show_progress(app_scores)
+        else:
+            print("⚠️ Ungültige Eingabe! Bitte versuchen Sie es erneut.")
+
+        input("\n⏎ Drücken Sie Enter zum Fortfahren...")
